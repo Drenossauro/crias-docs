@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRIAS — Documentação Interna</title>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --surface: #141414;
+      --surface2: #1a1a1a;
+      --border: #262626;
+      --text: #e5e5e5;
+      --muted: #737373;
+      --accent-fatalhub: #6366f1;
+      --accent-catalogo: #f59e0b;
+      --accent-sweepstakes: #10b981;
+      --accent-crias: #a855f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* SIDEBAR */
+    aside {
+      width: 260px;
+      min-height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sidebar-logo img {
+      width: 120px;
+      height: auto;
+      display: block;
+    }
+
+    .sidebar-logo .tagline {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+
+    nav {
+      padding: 16px 12px;
+      flex: 1;
+    }
+
+    nav .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      padding: 8px 8px 4px;
+      margin-top: 8px;
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+
+    nav a:hover { background: var(--surface2); color: var(--text); }
+    nav a.active { background: var(--surface2); color: var(--text); }
+
+    nav a .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* MAIN */
+    main {
+      margin-left: 260px;
+      flex: 1;
+      max-width: 900px;
+      padding: 48px 52px;
+    }
+
+    /* SECTIONS */
+    section { margin-bottom: 80px; scroll-margin-top: 32px; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .section-header .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-left: auto;
+    }
+
+    /* HERO CARD */
+    .hero-card {
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 28px;
+      border: 1px solid var(--border);
+    }
+
+    .hero-card p {
+      font-size: 15px;
+      color: #c4c4c4;
+      line-height: 1.7;
+    }
+
+    /* GRID */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .card h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card ul li {
+      font-size: 13.5px;
+      color: #b5b5b5;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .card ul li::before {
+      content: '›';
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .card p { font-size: 13.5px; color: #b5b5b5; }
+
+    /* TECH STACK */
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* DOMAIN TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-bottom: 20px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      color: #c4c4c4;
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    td strong { color: var(--text); font-weight: 600; }
+
+    /* ALERT */
+    .alert {
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      border: 1px solid;
+      margin-bottom: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .alert.warning {
+      background: #1c1500;
+      border-color: #422006;
+      color: #fbbf24;
+    }
+
+    .alert.info {
+      background: #0a1628;
+      border-color: #1e3a5f;
+      color: #7dd3fc;
+    }
+
+    .alert .icon { font-size: 16px; flex-shrink: 0; line-height: 1.5; }
+
+    /* ROUTES */
+    .routes { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+
+    .route {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .route code {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      min-width: 160px;
+      color: var(--text);
+    }
+
+    .route span { font-size: 13px; color: var(--muted); }
+
+    /* HOME SECTION */
+    .home-header {
+      margin-bottom: 48px;
+    }
+
+    .home-header h1 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      background: linear-gradient(135deg, #a855f7 0%, #6366f1 50%, #10b981 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .home-header p {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .product-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .product-card:hover {
+      border-color: #404040;
+      background: var(--surface2);
+      transform: translateY(-2px);
+    }
+
+    .product-card .card-icon {
+      font-size: 28px;
+    }
+
+    .product-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .product-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .product-card .arrow {
+      margin-top: auto;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    /* STATUS */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+
+    .status-pill .dot-sm {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .status-active { background: #052e16; color: #4ade80; }
+    .status-active .dot-sm { background: #4ade80; }
+    .status-dev { background: #1c1400; color: #fbbf24; }
+    .status-dev .dot-sm { background: #fbbf24; }
+    .status-planning { background: #1e1030; color: #c084fc; }
+    .status-planning .dot-sm { background: #c084fc; }
+
+    /* COLORS PER PRODUCT */
+    .fatalhub-icon { background: #1e1f4a; }
+    .catalogo-icon { background: #2d1e00; }
+    .sweepstakes-icon { background: #052e1e; }
+    .fatalhub-color { color: var(--accent-fatalhub); }
+    .catalogo-color { color: var(--accent-catalogo); }
+    .sweepstakes-color { color: var(--accent-sweepstakes); }
+
+    .fatalhub-hero { background: linear-gradient(135deg, #1a1b4b 0%, #141414 100%); }
+    .catalogo-hero { background: linear-gradient(135deg, #2d1e00 0%, #141414 100%); }
+    .sweepstakes-hero { background: linear-gradient(135deg, #052e1e 0%, #141414 100%); }
+
+    /* MISC */
+    h3 { font-size: 16px; font-weight: 700; margin-bottom: 12px; color: var(--text); }
+    p { margin-bottom: 0; }
+
+    hr { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+    @media (max-width: 900px) {
+      aside { display: none; }
+      main { margin-left: 0; padding: 28px 20px; }
+      .product-cards { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside>
+  <div class="sidebar-logo">
+    <img src="logo.png" alt="CRIAS" />
+    <div class="tagline">Documentação Interna</div>
+  </div>
+  <nav>
+    <div class="section-label">Geral</div>
+    <a href="#home" class="active">
+      <span class="dot" style="background:#a855f7"></span>
+      Visão Geral
+    </a>
+
+    <div class="section-label">Produtos</div>
+    <a href="#fatalhub">
+      <span class="dot" style="background:var(--accent-fatalhub)"></span>
+      FatalHub
+    </a>
+    <a href="#catalogo">
+      <span class="dot" style="background:var(--accent-catalogo)"></span>
+      Catálogo Digital
+    </a>
+    <a href="#sweepstakes">
+      <span class="dot" style="background:var(--accent-sweepstakes)"></span>
+      Sweepstakes Tool
+    </a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="home-header">
+      <h1>CRIAS</h1>
+      <p>Documentação interna dos produtos e projetos da empresa.</p>
+    </div>
+
+    <div class="product-cards">
+      <a class="product-card" href="#fatalhub">
+        <div class="card-icon">🖥️</div>
+        <h3>FatalHub</h3>
+        <p>Painel SaaS para revendedores de IPTV/P2P gerenciarem assinaturas e cobranças.</p>
+        <span class="status-pill status-dev"><span class="dot-sm"></span>Em desenvolvimento</span>
+        <div class="arrow">↓</div>
+      </a>
+      <a class="product-card" href="#catalogo">
+        <div class="card-icon">💎</div>
+        <h3>Catálogo Digital</h3>
+        <p>Catálogo online de joias/prata com painel admin e pedidos via WhatsApp.</p>
+        <span class="status-pill status-dev"><span class="dot-sm"></span>Em desenvolvimento</span>
+        <div class="arrow">↓</div>
+      </a>
+      <a class="product-card" href="#sweepstakes">
+        <div class="card-icon">🎉</div>
+        <h3>Sweepstakes Tool</h3>
+        <p>Plataforma self-service de sorteios para influenciadores e agências no Brasil.</p>
+        <span class="status-pill status-planning"><span class="dot-sm"></span>Planejamento</span>
+        <div class="arrow">↓</div>
+      </a>
+    </div>
+
+    <div class="card">
+      <h4 style="margin-bottom:8px; color:var(--muted)">Sobre a CRIAS</h4>
+      <p style="font-size:14px; color:#b5b5b5; line-height:1.7;">
+        A CRIAS é um estúdio de produtos digitais focado no mercado brasileiro. Construímos ferramentas práticas que resolvem problemas reais — de gestão de revendas IPTV a sorteios para influenciadores. Todos os projetos são desenvolvidos com Next.js + Supabase como stack principal.
+      </p>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- FATALHUB -->
+  <section id="fatalhub">
+    <div class="section-header">
+      <div class="section-icon fatalhub-icon">🖥️</div>
+      <div>
+        <h2 class="fatalhub-color">FatalHub</h2>
+        <div style="font-size:13px; color:var(--muted); margin-top:2px;">Gestão de revendas IPTV/P2P</div>
+      </div>
+      <span class="badge status-pill status-dev" style="border-radius:100px;"><span class="dot-sm"></span>Em desenvolvimento</span>
+    </div>
+
+    <div class="hero-card fatalhub-hero">
+      <p>
+        Painel SaaS multi-tenant para revendedores de IPTV/P2P. O produto nasceu da necessidade do <strong>Taynan</strong> (sócio idealizador), que tem ~25 clientes de IPTV e precisava de uma forma centralizada de controlar renovações de acesso e cobranças. O sistema resolve o fluxo completo: do servidor ao cliente final.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4 class="fatalhub-color">Stack técnico</h4>
+        <div class="stack">
+          <span class="tag">Next.js 16</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">shadcn/ui</span>
+          <span class="tag">@base-ui/react</span>
+          <span class="tag">Zod v4</span>
+          <span class="tag">React Hook Form</span>
+        </div>
+      </div>
+      <div class="card">
+        <h4 class="fatalhub-color">Localização</h4>
+        <p style="font-size:13.5px; color:#b5b5b5; margin-bottom:10px;">
+          Diretório do projeto:
+        </p>
+        <code style="font-family: monospace; font-size:13px; background: var(--surface); padding:6px 10px; border-radius:6px; display:block; color:#c4c4c4;">
+          Projetos pessoais/fatalhub
+        </code>
+        <p style="font-size:13px; color:var(--muted); margin-top:8px;">Schema do banco: <code style="font-size:12px;">supabase/schema.sql</code></p>
+      </div>
+    </div>
+
+    <h3>Modelo de domínio</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Conceito</th>
+          <th>Definição</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Ponto / Crédito</strong></td>
+          <td>1 crédito = 30 dias de acesso ao app de streaming</td>
+        </tr>
+        <tr>
+          <td><strong>Servidor</strong></td>
+          <td>Fornecedor de créditos. A revenda paga fixo mensal ou por crédito.</td>
+        </tr>
+        <tr>
+          <td><strong>Revenda</strong></td>
+          <td>Intermediário que compra de N servidores e vende para revendedores menores.</td>
+        </tr>
+        <tr>
+          <td><strong>data_renovacao</strong></td>
+          <td>Quando Taynan precisa ir ao painel do servidor para renovar o acesso do cliente.</td>
+        </tr>
+        <tr>
+          <td><strong>data_pagamento</strong></td>
+          <td>Quando o cliente precisa pagar. Pode ser diferente da renovação.</td>
+        </tr>
+        <tr>
+          <td><strong>Frequências</strong></td>
+          <td>Mensal (1m) · Trimestral (3m) · Semestral (6m) · Anual (12m)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Rotas da aplicação</h3>
+    <div class="routes">
+      <div class="route"><code>/</code><span>Dashboard — renovações/pagamentos pendentes e métricas financeiras</span></div>
+      <div class="route"><code>/clientes</code><span>CRUD de clientes com busca, links WhatsApp e email</span></div>
+      <div class="route"><code>/servidores</code><span>CRUD de servidores e revendas</span></div>
+      <div class="route"><code>/assinaturas</code><span>CRUD de assinaturas com filtros por status e fluxo de renovação manual</span></div>
+    </div>
+
+    <h3>Banco de dados (Supabase)</h3>
+    <div class="card" style="margin-bottom:16px;">
+      <ul>
+        <li>Tabelas principais: <code style="font-size:12px; background:var(--surface); padding:1px 6px; border-radius:4px;">servidores</code>, <code style="font-size:12px; background:var(--surface); padding:1px 6px; border-radius:4px;">clientes</code>, <code style="font-size:12px; background:var(--surface); padding:1px 6px; border-radius:4px;">assinaturas</code></li>
+        <li>RLS habilitado — arquitetura multi-tenant por design</li>
+        <li>Schema completo em <code style="font-size:12px; background:var(--surface); padding:1px 6px; border-radius:4px;">supabase/schema.sql</code></li>
+      </ul>
+    </div>
+
+    <h3>Notas técnicas importantes</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4 class="fatalhub-color">Next.js 16</h4>
+        <ul>
+          <li>Usa <code style="font-size:12px; background:var(--surface); padding:1px 6px; border-radius:4px;">proxy.ts</code> (não <code style="font-size:12px; background:var(--surface); padding:1px 6px; border-radius:4px;">middleware.ts</code>) para proteção de rotas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="fatalhub-color">shadcn/ui + @base-ui</h4>
+        <ul>
+          <li>Não usa <code style="font-size:12px;">asChild</code> — usar prop <code style="font-size:12px;">render</code> ou estilizar trigger diretamente</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="fatalhub-color">Zod v4 + Hook Form</h4>
+        <ul>
+          <li>Inputs numéricos: usar <code style="font-size:12px;">valueAsNumber: true</code> no <code style="font-size:12px;">register</code></li>
+          <li>Não usar <code style="font-size:12px;">z.coerce.number()</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="fatalhub-color">Avançar ciclo</h4>
+        <ul>
+          <li>Taynan marca renovação como feita → "Avançar ciclo" incrementa as datas pelo período da frequência</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- CATÁLOGO DIGITAL -->
+  <section id="catalogo">
+    <div class="section-header">
+      <div class="section-icon catalogo-icon">💎</div>
+      <div>
+        <h2 class="catalogo-color">Catálogo Digital</h2>
+        <div style="font-size:13px; color:var(--muted); margin-top:2px;">Revenda de joias/prata com pedidos via WhatsApp</div>
+      </div>
+      <span class="badge status-pill status-dev" style="border-radius:100px;"><span class="dot-sm"></span>Em desenvolvimento</span>
+    </div>
+
+    <div class="hero-card catalogo-hero">
+      <p>
+        Catálogo online para revenda de prata. A namorada do usuário revendia prata sem catálogo — os clientes escolhem os produtos, montam um carrinho e enviam o pedido direto via WhatsApp. <strong>Não há checkout ou pagamento online</strong>; o foco é facilitar a visualização e o pedido informal.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4 class="catalogo-color">Stack técnico</h4>
+        <div class="stack">
+          <span class="tag">Next.js 14</span>
+          <span class="tag">App Router</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">Supabase Storage</span>
+          <span class="tag">Tailwind CSS</span>
+          <span class="tag">Vercel</span>
+        </div>
+      </div>
+      <div class="card">
+        <h4 class="catalogo-color">Localização</h4>
+        <p style="font-size:13.5px; color:#b5b5b5; margin-bottom:10px;">Diretório do projeto:</p>
+        <code style="font-family: monospace; font-size:13px; background: var(--surface); padding:6px 10px; border-radius:6px; display:block; color:#c4c4c4;">
+          Projetos pessoais/catalogo-digital
+        </code>
+      </div>
+    </div>
+
+    <h3>Funcionalidades</h3>
+    <div class="grid-2">
+      <div class="card">
+        <h4 class="catalogo-color">Catálogo Público</h4>
+        <ul>
+          <li>Grid de produtos com filtro por categoria</li>
+          <li>Carrinho local (sem login necessário)</li>
+          <li>Botão de envio do pedido via WhatsApp</li>
+          <li>Mensagem formatada gerada em <code style="font-size:12px;">lib/whatsapp.ts</code></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="catalogo-color">Painel Admin</h4>
+        <ul>
+          <li>Login via Supabase Auth</li>
+          <li>CRUD completo de produtos</li>
+          <li>Toggle ativo/inativo por produto</li>
+          <li>Upload de imagens no bucket <code style="font-size:12px;">product-images</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Arquivos-chave</h3>
+    <div class="routes">
+      <div class="route"><code>supabase/schema.sql</code><span>SQL completo para setup no Supabase</span></div>
+      <div class="route"><code>.env.local / .env.example</code><span>Variáveis: URL Supabase, anon key, número WhatsApp</span></div>
+      <div class="route"><code>middleware.ts</code><span>Proteção das rotas <code>/admin/*</code></span></div>
+      <div class="route"><code>lib/whatsapp.ts</code><span>Geração da mensagem formatada do pedido</span></div>
+    </div>
+
+    <h3>Rotas da aplicação</h3>
+    <div class="routes">
+      <div class="route"><code>/</code><span>Catálogo público com grid e filtros por categoria</span></div>
+      <div class="route"><code>/admin/dashboard</code><span>Painel admin — requer autenticação Supabase</span></div>
+    </div>
+
+    <div class="alert info">
+      <span class="icon">ℹ️</span>
+      <span>Ao retomar o projeto, solicitar as variáveis do Supabase e o número de WhatsApp antes de qualquer teste local.</span>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- SWEEPSTAKES -->
+  <section id="sweepstakes">
+    <div class="section-header">
+      <div class="section-icon sweepstakes-icon">🎉</div>
+      <div>
+        <h2 class="sweepstakes-color">Sweepstakes Tool</h2>
+        <div style="font-size:13px; color:var(--muted); margin-top:2px;">Plataforma self-service de sorteios — Brasil → LATAM → Global</div>
+      </div>
+      <span class="badge status-pill status-planning" style="border-radius:100px;"><span class="dot-sm"></span>Planejamento</span>
+    </div>
+
+    <div class="hero-card sweepstakes-hero">
+      <p>
+        Não existe hoje uma ferramenta self-service de sorteio no Brasil. Concorrentes internacionais como Gleam e Rafflecopter têm design ruim, preço alto e tracking inexistente. A Sweepstakes Tool resolve isso com um produto premium, plano gratuito generoso e <strong>UTM tracking nativo</strong> — o principal diferencial frente ao mercado.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h4 class="sweepstakes-color">ICP — Fase 1</h4>
+        <ul>
+          <li><strong>Influenciadores</strong> — distribuição orgânica, viralização</li>
+          <li>Baixo custo de aquisição via uso público das campanhas</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4 class="sweepstakes-color">ICP — Fase 2</h4>
+        <ul>
+          <li><strong>Agências de marketing</strong> — volume e receita recorrente</li>
+          <li>Clientes da Play55 como entrada inicial</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Diferenciais competitivos</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Diferencial</th>
+          <th>Descrição</th>
+          <th>vs. Concorrentes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>UTM Tracking nativo</strong></td>
+          <td>Rastreia origem de cada participante via UTM params — core do produto</td>
+          <td>Gleam/Rafflecopter: ausente</td>
+        </tr>
+        <tr>
+          <td><strong>Design premium</strong></td>
+          <td>Customizável sem marca d'água</td>
+          <td>Concorrentes: design datado, branding forçado</td>
+        </tr>
+        <tr>
+          <td><strong>Plano gratuito generoso</strong></td>
+          <td>Sorteios gratuitos com funcionalidades completas</td>
+          <td>Concorrentes: paywall agressivo</td>
+        </tr>
+        <tr>
+          <td><strong>Pay-per-campaign</strong></td>
+          <td>Modelo flexível sem assinatura obrigatória</td>
+          <td>Concorrentes: só assinatura mensal</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Go-to-Market</h3>
+    <div class="routes">
+      <div class="route"><code style="min-width:120px">Fase 1</code><span>🇧🇷 Brasil — influenciadores, distribuição orgânica pelo uso das campanhas</span></div>
+      <div class="route"><code style="min-width:120px">Fase 2</code><span>🌎 LATAM hispânico — agências de marketing com volume</span></div>
+      <div class="route"><code style="min-width:120px">Fase 3</code><span>🌍 US / Europa — mercado global</span></div>
+    </div>
+
+    <h3>Pendências críticas</h3>
+    <div class="alert warning">
+      <span class="icon">⚠️</span>
+      <div>
+        <strong>Cláusula 7.6 — Contrato Play55</strong><br>
+        Não-concorrência por 10 anos. Necessário consultar advogado antes de qualquer lançamento ou divulgação pública.
+      </div>
+    </div>
+    <div class="alert warning">
+      <span class="icon">⚠️</span>
+      <div>
+        <strong>Autorização SECAP</strong><br>
+        Verificar necessidade de autorização do SECAP para o modelo de sorteio gratuito no Brasil (Lei 5.768/71 e regulamentações).
+      </div>
+    </div>
+    <div class="alert info">
+      <span class="icon">📋</span>
+      <div>
+        <strong>Termos de uso</strong><br>
+        Redigir termos que transfiram a responsabilidade pela legalidade do sorteio ao cliente/organizador.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Highlight active nav link on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const links = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3 });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
